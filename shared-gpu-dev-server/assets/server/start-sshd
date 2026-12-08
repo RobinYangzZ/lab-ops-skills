@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+
+account=${LAB_USER:?LAB_USER is required}
+if ! getent passwd "$account" >/dev/null; then
+    useradd --uid 2000 --user-group --no-create-home --home-dir /workspace --shell /bin/bash "$account"
+fi
+test "$(id -u "$account")" = 2000
+test "$(id -g "$account")" = 2000
+
+install -d -m 0755 /run/sshd /var/lib/dev-ssh
+chown 2000:2000 /workspace
+printf '%s ALL=(ALL:ALL) NOPASSWD: ALL\n' "$account" > /etc/sudoers.d/lab-user
+chmod 0440 /etc/sudoers.d/lab-user
+visudo -c -f /etc/sudoers.d/lab-user >/dev/null
+
+state=/var/lib/dev-ssh/password.hash
+if [ -s "$state" ]; then
+    IFS= read -r password_hash < "$state"
+    printf '%s:%s\n' "$account" "$password_hash" | chpasswd -e
+fi
+
+key=/var/lib/dev-ssh/ssh_host_ed25519_key
+if [ ! -s "$key" ]; then
+    ssh-keygen -q -t ed25519 -N '' -f "$key"
+fi
+
+/usr/sbin/sshd -t -o "AllowUsers=$account"
+exec /usr/sbin/sshd -D -e -o "AllowUsers=$account"

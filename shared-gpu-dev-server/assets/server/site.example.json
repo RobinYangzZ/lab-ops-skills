@@ -1,0 +1,9 @@
+{
+  "bind_address": "192.0.2.10",
+  "home_pool": "/srv/labdev/homes",
+  "image": "lab-dev:managed-24.04",
+  "cpus": 8,
+  "memory_gib": 64,
+  "swap_gib": 4,
+  "pids_limit": 4096
+}

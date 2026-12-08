@@ -1,0 +1,11 @@
+Port 22
+UsePAM yes
+PermitRootLogin no
+PasswordAuthentication yes
+PermitEmptyPasswords no
+KbdInteractiveAuthentication no
+MaxAuthTries 4
+LoginGraceTime 30
+AuthorizedKeysFile /etc/ssh/authorized_keys/member
+HostKey /var/lib/dev-ssh/ssh_host_ed25519_key
+Subsystem sftp internal-sftp

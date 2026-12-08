@@ -1,0 +1,4 @@
+interface:
+  display_name: "共享 GPU 开发服务器"
+  short_description: "部署和维护容器 SSH 账号、共享显卡和私有工作区"
+  default_prompt: "用 $shared-gpu-dev-server 复现或维护组内 Ubuntu GPU 开发服务器。"
